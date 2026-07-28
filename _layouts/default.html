@@ -42,26 +42,19 @@
       <aside class="side-nav" aria-label="Sections">
         <a class="side-chapter{% if page.url contains '/foundations/' %} is-active{% endif %}" href="{{ '/foundations/' | relative_url }}">
           <span class="chapter-number">01</span>
-          <span class="chapter-title" data-i18n data-en="Foundations" data-zh="基础问题">基础问题</span>
+          <span class="chapter-title" data-i18n data-en="Agent Skill" data-zh="Agent Skill">Agent Skill</span>
         </a>
-        <a class="side-chapter{% if page.url contains '/methods/' %} is-active{% endif %}" href="{{ '/methods/' | relative_url }}">
+        <a class="side-chapter{% if page.url contains '/evaluation/' %} is-active{% endif %}" href="{{ '/evaluation/' | relative_url }}">
           <span class="chapter-number">02</span>
-          <span class="chapter-title" data-i18n data-en="Evaluation Design" data-zh="评测设计">评测设计</span>
+          <span class="chapter-title" data-i18n data-en="Skill Evaluation" data-zh="Skill Evaluation">Skill Evaluation</span>
         </a>
-        <a class="side-chapter{% if page.url contains '/measurement/' %} is-active{% endif %}" href="{{ '/measurement/' | relative_url }}">
+        <a class="side-chapter{% if page.url contains '/readings/' %} is-active{% endif %}" href="{{ '/readings/' | relative_url }}">
           <span class="chapter-number">03</span>
-          <span class="chapter-title" data-i18n data-en="Measurement & Judges" data-zh="度量与 Judge">度量与 Judge</span>
+          <span class="chapter-title" data-i18n data-en="Industry Readings" data-zh="行业与专家精读">行业与专家精读</span>
         </a>
-        <a class="side-chapter{% if page.url contains '/landscape/' %} is-active{% endif %}" href="{{ '/landscape/' | relative_url }}">
+        <a class="side-chapter{% if page.url contains '/experiments/' %} is-active{% endif %}" href="{{ '/experiments/' | relative_url }}">
           <span class="chapter-number">04</span>
-          <span class="chapter-title" data-i18n data-en="Tools & Benchmarks" data-zh="工具与 Benchmark">工具与 Benchmark</span>
-        </a>
-        <a class="side-chapter{% if page.url contains '/case-studies/' or page.url contains '/experiments/' %} is-active{% endif %}" href="{{ '/case-studies/' | relative_url }}">
-          <span class="chapter-number">05</span>
-          <span class="chapter-title">
-            <span data-lang="en">Cases<br><small>/ Experiments</small></span>
-            <span data-lang="zh">案例<br><small>/ 实验</small></span>
-          </span>
+          <span class="chapter-title" data-i18n data-en="Experiments & Regression" data-zh="实验与回归">实验与回归</span>
         </a>
       </aside>
 
@@ -71,7 +64,7 @@
     </div>
 
     <footer class="site-footer">
-      <span data-i18n data-en="Independent notes on Agent Skill evaluation" data-zh="关于 Agent Skill 评测的独立研究笔记">关于 Agent Skill 评测的独立研究笔记</span>
+      <span data-i18n data-en="Agent Skill Evaluation · readings and experiments" data-zh="Agent Skill Evaluation · 精读与实验">Agent Skill Evaluation · 精读与实验</span>
       <span><a href="{{ '/ATTRIBUTION/' | relative_url }}" data-i18n data-en="Attribution & scope" data-zh="引用与边界">引用与边界</a> · <a href="https://github.com/Eddiee-Wei">@Eddiee-Wei</a></span>
     </footer>
     <script src="{{ '/assets/js/language.js' | relative_url }}" defer></script>
