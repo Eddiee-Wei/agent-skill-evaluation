@@ -1,15 +1,36 @@
 ---
-title: "Alibaba skill-up：从评测到持续演进"
+title: "精读 01｜Alibaba skill-up：从评测到持续演进"
 description: 对 Alibaba skill-up 的独立总结：定位、评测模型、运行流程、价值与待验证问题。
 ---
 
-# Alibaba skill-up：从评测到持续演进
+# 精读 01｜Alibaba skill-up：从评测到持续演进
+
+> Alibaba `skill-up` 是本专题“行业与专家精读”的第一篇。本文先还原它提供的评测工程骨架，再分析哪些设计可以迁移到 Agent Skill Evaluation。
+
+| 项目 | 内容 |
+| --- | --- |
+| 系列位置 | 行业与专家精读 · 01 |
+| 原文机构 | Alibaba |
+| 分享类型 | 工具案例精读 / 技术分析 |
+| 验证状态 | 资料研究，尚未完成独立复现实验 |
+| 评测对象 | Eval Harness、Case、Environment、Judge、Baseline |
+| 资料快照 | 2026-07-26 |
 
 <div class="source-note">
   <p><span class="evidence-label">独立研究</span>本文不是 Alibaba 官方文档，也不代表项目维护者的立场。</p>
   <p><strong>资料快照：</strong>2026-07-26。</p>
   <p><strong>主要来源：</strong><a href="https://github.com/alibaba/skill-up">官方仓库</a>、<a href="https://alibaba.github.io/skill-up/zh/">中文用户手册</a>、<a href="https://alibaba.github.io/skill-up/zh/guide/writing-evals">评测配置与用例</a>。本文以概括和分析为主，不替代上游文档。</p>
 </div>
+
+## 为什么读这组资料
+
+它直接把 Agent Skill 当作被测对象，并把 Case、运行环境、Agent Engine、Judge、Baseline、报告和迭代连接成一个完整 Harness。相比只讲评测原则的文章，它更适合观察这些原则如何落到工程文件和执行流程中。
+
+阅读本篇前，可先了解：
+
+- [什么是 Agent Skill Evaluation]({{ '/evaluation/what-is-agent-skill-evaluation/' | relative_url }})
+- [如何设计能证明 Skill 价值的 Eval Case]({{ '/evaluation/design-skill-eval-cases/' | relative_url }})
+- [Activation、Outcome、Trajectory 三层评价]({{ '/evaluation/activation-outcome-trajectory/' | relative_url }})
 
 > 一句话理解：`skill-up` 试图把 Agent Skill 从“试过几次，感觉有效”，推进到“有测试集、有基线、有 Judge、有报告、能回归”的工程状态。
 
@@ -32,7 +53,7 @@ Alibaba 将 `skill-up` 定位为 **Agent Skills 的评测与演进工具**。根
 | `skill-up` | 评测 CLI：读取配置、准备环境、运行 Agent、执行 Judge、生成报告 |
 | `skill-upper` | Meta-Skill：帮助 Agent 创建 Eval、分析失败并推动下一轮修改 |
 
-## 核心评测模型
+## 原文与文档展示的核心评测模型
 
 `skill-up` 把一次评测拆成几个相对独立的部分：
 
@@ -185,7 +206,7 @@ old_skill  vs.  current_skill
 
 这使 `skill-up` 更像一个面向 Skill 生命周期的专项 Harness，而不是通用 Benchmark 排行榜。
 
-## 我们认为有价值的设计
+## 精华提炼与我的分析
 
 以下是本站基于官方资料形成的分析，不是 Alibaba 的原文结论。
 
@@ -209,7 +230,7 @@ Skill 通常依赖 Agent Engine 的加载逻辑、工具、文件系统和多轮
 
 失败被保存成 Case 后，Skill 的质量知识就不再只存在于作者经验中，而会逐渐沉淀成可执行的回归资产。
 
-## 尚待验证的问题
+## 局限与待验证问题
 
 本页目前是基于官方仓库和文档的结构分析，还没有把所有能力作为独立实验复现。后续需要重点验证：
 
@@ -222,7 +243,7 @@ Skill 通常依赖 Agent Engine 的加载逻辑、工具、文件系统和多轮
 7. **Eval Overfitting**：自动修改 Skill 和 Case 时，如何保留独立测试集并防止只优化当前分数？
 8. **成本边界**：质量提升、Token、时间和模型费用如何形成统一决策标准？
 
-## 当前判断
+## 对 Agent Skill Evaluation 的启发
 
 `skill-up` 提供了一套清晰的工程骨架：
 
@@ -238,7 +259,7 @@ Skill 通常依赖 Agent Engine 的加载逻辑、工具、文件系统和多轮
 
 它没有自动解决所有评测有效性问题——尤其是测试集代表性、Judge 可信度、随机性和安全性——但它把这些问题放进了一个可以运行、审查和持续改进的工程流程。
 
-这也是本项目选择它作为第一个案例的原因：它不仅给出“怎么运行 Eval”，还明确把 **Skill 的失败、修复和回归** 连接成一个生命周期。
+这也是本项目选择它作为精读系列第一篇的原因：它不仅给出“怎么运行 Eval”，还明确把 **Skill 的失败、修复和回归** 连接成一个生命周期。
 
 ## 资料与许可
 
